@@ -1,0 +1,149 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+    width: 100vw;
+    height: 100vh;
+}
+
+.error {
+    color: red;
+}
+
+.sg-app-layout {
+    width: 100vw;
+    height: 100vh;
+    // display: flex;
+    // flex-direction: column;
+    // justify-content: flex-start;
+    // align-items: center;
+    padding: 0 2rem;
+
+    .sg-main-view {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 100%;
+
+        &__form {
+            display: flex;
+            flex-direction: column;
+            input {
+                margin: 1rem 0;
+                padding: 0.5rem 1rem;
+                font-size: 1.5em;
+            }
+            button {
+                margin: 1rem 0;
+                padding: 0.5rem 1rem;
+                font-size: 1.5em;
+            }
+        }
+    }
+
+    .sg-room-view {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+
+        h1 {
+            margin: 1rem 0;
+        }
+
+        .video-wrapper {
+            .end-call {
+                padding: 10px 25px;
+                margin: 10px 0;
+                background: red;
+                color: white;
+                border: none;
+            }
+            .video-container {
+                width: 100%;
+                height: 800px;
+                text-align: center;
+                position: relative;
+
+                .peer-video {
+                    flex: 1;
+                    width: 100%;
+                    height: 100%;
+                    z-index: 5;
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    right: 0;
+                    bottom: 0;
+
+                    &.local-video {
+                        top: auto;
+                        left: auto;
+                        bottom: 0;
+                        right: 0;
+                        z-index: 10;
+                        width: 200px;
+                        height: 200px;
+                    }
+
+                    h4 {
+                        position: absolute;
+                        top: 0px;
+                        left: 0px;
+                        right: 0;
+                        text-align: center;
+                        z-index: 20;
+                        color: white;
+                        background: brown;
+                    }
+
+                    video {
+                        position: absolute;
+                        top: 0px;
+                        left: 0px;
+                        width: 100%;
+                        height: 100%;
+                        background: black;
+                    }
+                }
+            }
+        }
+    }
+
+    .sg-operator-view {
+        width: 100%;
+        ul {
+            list-style: none;
+
+            li {
+                margin: 1rem 0;
+                font-size: 1.5em;
+            }
+        }
+    }
+}
+
+.sg-button {
+    &__call {
+        width: 200px;
+        height: 200px;
+        border-radius: 100%;
+        border: 3px solid green;
+        background-color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        font-size: 1.5em;
+        font-weight: bold;
+        text-decoration: none;
+        text-transform: uppercase;
+        color: green;
+    }
+}
